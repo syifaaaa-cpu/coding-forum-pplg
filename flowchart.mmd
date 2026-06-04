@@ -1,0 +1,19 @@
+flowchart TD
+  Start([Start]) --> Homepage["Buka Homepage / Forum"]
+  Homepage --> AuthCheck{"Login?"}
+  AuthCheck -- "No" --> Browse["Lihat Forum Publik / Daftar"]
+  AuthCheck -- "Yes" --> Dashboard["Dashboard User"]
+  Browse --> CreateCheck{"Buat Diskusi?"}
+  Dashboard --> CreateCheck
+  CreateCheck -- "Yes" --> ChooseCat["Pilih Kategori"]
+  ChooseCat --> Write["Tulis & Submit Diskusi"]
+  Write --> Saved["Diskusi Tersimpan"]
+  Saved --> Interact["Pengguna lain komentar / like"]
+  Interact --> End([End])
+
+  %% Admin request flow
+  Register["Register (pilih role)"] -->|Admin selected| AdminRequest["admin_requested = true"]
+  AdminRequest --> AdminReview["Admin lama buka Admin Dashboard"]
+  AdminReview --> Pending["Tampilkan pending admin"]
+  Pending -->|Setuju| Approve["Set role = admin"]
+  Pending -->|Tolak| Reject["Set admin_requested = false"]

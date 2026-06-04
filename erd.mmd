@@ -1,0 +1,38 @@
+erDiagram
+    USERS ||--o{ DISCUSSIONS : has
+    USERS ||--o{ COMMENTS : writes
+    USERS ||--o{ LIKES : gives
+    CATEGORIES ||--o{ DISCUSSIONS : contains
+    DISCUSSIONS ||--o{ COMMENTS : has
+    COMMENTS ||--o{ LIKES : has
+
+    USERS {
+      int id PK
+      string name
+      string email
+      string role
+      bool admin_requested
+    }
+    CATEGORIES {
+      int id PK
+      string name
+    }
+    DISCUSSIONS {
+      int id PK
+      int user_id FK
+      int category_id FK
+      string title
+      string slug
+      text body
+    }
+    COMMENTS {
+      int id PK
+      int discussion_id FK
+      int user_id FK
+      text body
+    }
+    LIKES {
+      int id PK
+      int comment_id FK
+      int user_id FK
+    }
